@@ -12,52 +12,52 @@ repos:
         exclude: ^\.vscode/         # .vscode/*.json is JSONC (has comments)
       - id: check-toml
 
-  - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.5
-    hooks:
-      - id: uv-lock
-
   - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: v0.24.0
+    rev: v0.24.2
     hooks:
       - id: markdownlint-cli2       # rules .markdownlint-cli2.yaml
         args: [--fix]
 
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    rev: 0.13.12
+    hooks:
+      - id: uv-lock                 # sync uv.lock ↔ pyproject.toml
+
   - repo: local
     hooks:
-      - id: ruff-format
-        name: ruff format
-        entry: uv run ruff format
-        language: system
-        types: [python]
-        pass_filenames: false
-
-      - id: ruff-check
+      - id: ruff-check              # lint + autofix first
         name: ruff check
         entry: uv run ruff check --fix --exit-non-zero-on-fix
         language: system
-        types: [python]
+        types_or: [python, pyproject, uv-lock]
         pass_filenames: false
 
-      - id: pyright
+      - id: ruff-format             # format last, so it owns final layout
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types_or: [python, pyproject, uv-lock]
+        pass_filenames: false
+
+      - id: pyright                 # ruff lints; pyright type-checks
         name: pyright
         entry: uv run pyright
         language: system
-        types: [python]
+        types_or: [python, pyproject, uv-lock]
         pass_filenames: false
 
-      - id: pytest
+      - id: pytest                  # commit: fast, no network
         name: pytest (fast)
         entry: uv run pytest -m "not slow"
         language: system
-        types: [python]
+        types_or: [python, pyproject, uv-lock]
         pass_filenames: false
 
-      - id: pytest-all
+      - id: pytest-all              # push: full suite, hits yt-dlp API
         name: pytest (full suite)
         entry: uv run pytest
         language: system
-        types: [python]
+        types_or: [python, pyproject, uv-lock]
         pass_filenames: false
         stages: [pre-push]
 
@@ -66,3 +66,8 @@ repos:
         entry: xmllint --noout
         language: system
         types: [xml]
+
+# Notes (non-obvious)
+# 1. `pass_filenames: false` runs hook against the whole project
+# 2. types_or [python, pyproject, uv-lock] fires on *.py, pyproject.toml and
+#    uv.lock, so dependency bumps and config changes also run checks
