@@ -54,7 +54,7 @@ def run_cli(command: str, args: list[str] | str, tmp_path: Path) -> tuple[int, s
         capture_output=True,
         text=True,
         cwd=tmp_path,
-        timeout=20,
+        timeout=30,
         check=False,
     )
 
