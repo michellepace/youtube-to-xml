@@ -74,7 +74,7 @@ def test_invalid_youtube_id_format_raises_invalid_error(tmp_path: Path) -> None:
 def test_playlist_url_raises_playlist_not_supported_error(tmp_path: Path) -> None:
     """Test rejection of YouTube playlist URLs."""
     exit_code, output = run_cli(
-        "https://youtube.com/playlist?list=PLwsjfz99OaPGqtBZJrn3dwMRQSBrcpE7e",
+        "https://youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
         tmp_path,
     )
     assert exit_code == 1
