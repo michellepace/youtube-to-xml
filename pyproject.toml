@@ -1,6 +1,6 @@
 [build-system]
 # Packaged for the [project.scripts] CLIs only; never published.
-requires = ["uv_build>=0.13.0,<0.14"]
+requires = ["uv_build>=0.14.0,<0.15"]
 build-backend = "uv_build"
 
 [project]
@@ -11,7 +11,7 @@ readme = "README.md"
 authors = [{ name = "Michelle", email = "your.email@example.com" }]
 requires-python = ">=3.15"
 dependencies = [
-    "yt-dlp>=2026.11.23",
+    "yt-dlp>=2026.12.12",
 ]
 
 [project.scripts]
@@ -22,15 +22,17 @@ dev = [
     "pre-commit>=4.7.0",
     "pyright>=1.1.414",
     "pytest>=9.2.0",
-    "ruff>=0.17.6",
+    "ruff>=0.17.8",
 ]
 
 
 # PACKAGE MANAGER (UV)
 # =================================
+[tool.uv]
+required-version = ">=0.14.0" # makes session-start.sh upgrade cloud's old uv
+
 # Uncomment to allow PyPI pre-releases (e.g. yt-dlp dev builds "2025.9.19.232813.dev0").
 # Even when enabled, run `uv lock --upgrade` to pull them into the lockfile.
-# [tool.uv]
 # prerelease = "allow"
 
 

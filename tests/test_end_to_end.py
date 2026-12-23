@@ -29,7 +29,7 @@ REFERENCE_CHAPTERS = (  # reference files for URL_CHAPTERS
     "the-ai-that-solved-imo-geometry-problems-guest-video-by-aleph0"
 )
 URL_PLAYLIST = (
-    "https://www.youtube.com/watch?v=LorEJPrALcg&list=PLwsjfz99OaPGqtBZJrn3dwMRQSBrcpE7e"
+    "https://www.youtube.com/watch?v=rHLEWRxRGiM&list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab"
 )
 
 

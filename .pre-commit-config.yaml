@@ -13,13 +13,13 @@ repos:
       - id: check-toml
 
   - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: v0.24.2
+    rev: v0.25.0
     hooks:
       - id: markdownlint-cli2       # rules .markdownlint-cli2.yaml
         args: [--fix]
 
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.12
+    rev: 0.14.0
     hooks:
       - id: uv-lock                 # sync uv.lock ↔ pyproject.toml
 
