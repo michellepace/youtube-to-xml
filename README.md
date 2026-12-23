@@ -147,6 +147,8 @@ uv run pre-commit install --hook-type pre-push
 sudo apt install libxml2-utils
 ```
 
+In Claude Code cloud sessions, [`session-start.sh`](.claude/hooks/session-start.sh) sets up uv, dependencies, the pre-commit hook and the plugins in [`settings.json`](.claude/settings.json). It leaves out the pre-push hook, whose full test suite needs YouTube access, so run `uv run pytest` locally before merging cloud work.
+
 Built test-first: 134 tests (17 slow, 117 unit), so most of the codebase is tests:
 
 <div align="left">

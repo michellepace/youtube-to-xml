@@ -29,7 +29,7 @@ dev = [
 # PACKAGE MANAGER (UV)
 # =================================
 [tool.uv]
-required-version = ">=0.14.0" # match uv-pre-commit rev; session-start.sh uses it
+required-version = ">=0.14.0" # makes session-start.sh upgrade cloud's old uv
 
 # Uncomment to allow PyPI pre-releases (e.g. yt-dlp dev builds "2025.9.19.232813.dev0").
 # Even when enabled, run `uv lock --upgrade` to pull them into the lockfile.
