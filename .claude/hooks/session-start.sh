@@ -23,4 +23,5 @@ jq -r '.extraKnownMarketplaces // {} | .[].source.repo' "$settings" \
 jq -r '.enabledPlugins // {} | to_entries[] | select(.value == true) | .key' "$settings" \
   | while read -r plugin; do
     claude plugin install "$plugin" --scope project || warn "plugin not installed: $plugin"
+    claude plugin update "$plugin" --scope project || warn "plugin not updated: $plugin"
   done
